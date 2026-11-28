@@ -88,7 +88,7 @@ The workflow cleans the first record, rejects the invalid email, and removes the
 
 ## 8. Project Files
 
-- `13_Lead_Cleaner_PUBLIC.json` – Sanitized n8n workflow export.
+- `Lead_Cleaner.json` – Sanitized n8n workflow export.
 - `README.md` – Project documentation.
 
 ## 9. Learning Outcomes
