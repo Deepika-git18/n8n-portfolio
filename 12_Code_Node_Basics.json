@@ -1,0 +1,439 @@
+{
+  "name": "12_Code_Node_Basics",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        32,
+        16
+      ],
+      "id": "9ec037ad-cda9-4ecb-9997-4c8f4e930e0a",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1RschqguRZ4inIBGRcUACvgljEzO2ueIOc5oX6mAMN6o",
+          "mode": "list",
+          "cachedResultName": "Leads_details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RschqguRZ4inIBGRcUACvgljEzO2ueIOc5oX6mAMN6o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RschqguRZ4inIBGRcUACvgljEzO2ueIOc5oX6mAMN6o/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "ece4406d-8e23-4fc5-b78b-cc2f97733ae7",
+      "name": "Leads data",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gGchpznkMACOqSwq",
+          "name": "Google Sheets account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst items = $input.all();\n\nconst countryMap = {\n  \"usa\": \"United States\",\n  \"u.s.\": \"United States\",\n  \"united states\": \"United States\",\n  \"us\": \"United States\",\n  \"uk\": \"United Kingdom\",\n  \"u.k.\": \"United Kingdom\",\n  \"united kingdom\": \"United Kingdom\",\n  \"au\": \"Australia\",\n  \"australia\": \"Australia\",\n  \"deutschland\": \"Germany\",\n  \"sg\": \"Singapore\"\n};\n\nconst cleaned = items.map(item => {\n  const name = String(item.json.Name || \"\")\n    .trim()\n    .toLowerCase()\n    .replace(/\\b\\w/g, char => char.toUpperCase());\n\n  const email = String(item.json.Email || \"\")\n    .trim()\n    .toLowerCase();\n\n  const originalCountry = String(item.json.Country || \"\")\n    .trim();\n\n  const countryKey = originalCountry.toLowerCase();\n\n  const country = countryMap[countryKey] ||\n    originalCountry.toLowerCase().replace(/\\b\\w/g,\n      char => char.toUpperCase());\n\n  const isValid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);\n\n  let rejectionReason = \"\";\n\n  if (!email) {\n    rejectionReason = \"Missing email\";\n  } else if (!isValid) {\n    rejectionReason = \"Invalid email\";\n  }\n\n  return {\n    json: {\n      name,\n      email,\n      country,\n      isValid,\n      rejectionReason\n    }\n  };\n});\n\nreturn cleaned;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "27844b52-1c14-41d9-ab71-257968d921ba",
+      "name": "Clean and validate leads"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "0bf50cc3-de11-4eac-b1ba-8df576b0c074",
+              "leftValue": "={{ $json.isValid }}",
+              "rightValue": "=",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "9b98f5cd-6658-4841-8329-0a1d06fc63e2",
+      "name": "Check email - If node"
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "email",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        896,
+        -96
+      ],
+      "id": "7abc00d8-3246-451a-80a0-f1aca7ed14fd",
+      "name": "Remove_Duplicate_Emails"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1cL75nQCqBvaeHDrhr4J72ymPKndqVgFRHVNBECWYWHw",
+          "mode": "list",
+          "cachedResultName": "leads_cleaned ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cL75nQCqBvaeHDrhr4J72ymPKndqVgFRHVNBECWYWHw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "leads cleaner",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cL75nQCqBvaeHDrhr4J72ymPKndqVgFRHVNBECWYWHw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.name }}",
+            "Country": "={{ $json.country }}",
+            "Email": "={{ $json.email }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Country",
+              "displayName": "Country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        -96
+      ],
+      "id": "83bf378d-374a-484b-bc10-43974ef98cc1",
+      "name": "Cleaned leads",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gGchpznkMACOqSwq",
+          "name": "Google Sheets account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1froSc-LXGPCcCzCmqj9_G1KnnaW5bkKWc_2n4yWWVTE",
+          "mode": "list",
+          "cachedResultName": "leads_cleaned_rejected",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1froSc-LXGPCcCzCmqj9_G1KnnaW5bkKWc_2n4yWWVTE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Rejected_leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1froSc-LXGPCcCzCmqj9_G1KnnaW5bkKWc_2n4yWWVTE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.name }}",
+            "Email": "={{ $json.email }}",
+            "Country": "={{ $json.country }}",
+            "RejectionReason": "={{ $json.rejectionReason }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Country",
+              "displayName": "Country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "RejectionReason",
+              "displayName": "RejectionReason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        96
+      ],
+      "id": "f4c7252f-9098-45eb-8d04-55a8e6e0a6b6",
+      "name": "Removed leads",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gGchpznkMACOqSwq",
+          "name": "Google Sheets account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "adoroxe18@gmail.com",
+        "subject": "Lead Cleaning Report - Completed",
+        "emailType": "text",
+        "message": "={{ $json.summary }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        224
+      ],
+      "id": "33e54056-9f3a-4d53-adcb-b1f993568b7a",
+      "name": "Summary emails",
+      "webhookId": "4235a311-60a9-4b36-80d4-d83fd4c082db",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gJTwUeQY6EyS0v7A",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst items = $input.all();\n\nconst total = items.length;\n\nconst rejected = items.filter(\n  item => !item.json.isValid\n).length;\n\nconst validItems = items.filter(\n  item => item.json.isValid\n);\n\nconst uniqueEmails = new Set(\n  validItems.map(item => item.json.email)\n);\n\nconst kept = uniqueEmails.size;\n\nconst duplicates = validItems.length - kept;\n\nreturn [\n  {\n    json: {\n      total,\n      kept,\n      rejected,\n      duplicates,\n      summary: `Lead cleaning completed! Total: ${total}, Kept: ${kept}, Rejected: ${rejected}, Duplicates removed: ${duplicates}.`\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        224
+      ],
+      "id": "c0aac959-2862-4029-ab9b-16c19c00c641",
+      "name": "Lead Summary"
+    },
+    {
+      "parameters": {
+        "content": "*Project: Lead Cleaner Automation*\n\nPurpose: Automatically clean and organize marketing leads exported from different sources.\n\nInput: Google Sheets containing 200+ lead records.\n\nMain operations:\n1. Read lead records.\n2. Clean names and emails.\n3. Standardize country names.\n4. Validate email addresses.\n5. Remove duplicate emails.\n6. Save clean and rejected leads separately.\n7. Generate a summary and send an email.\nTools: n8n, Google Sheets, JavaScript and Gmail.",
+        "height": 400,
+        "width": 288,
+        "color": "#FEC8D3"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        -288
+      ],
+      "id": "07c6b9cd-2a61-48c5-892b-ff83db622d83",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "DATA CLEANING RULES\n\n- Names: trim spaces and convert to title case.\n- Emails: trim spaces and convert to lowercase.\n- Countries: standardize known country variations.\n- Email validation: check email format.\n- Missing email: reject with reason Missing email.\n- Invalid email: reject with reason Invalid email.\n- Duplicate email: retain first occurrence.",
+        "height": 320,
+        "width": 256,
+        "color": "#F5C7D7"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        304,
+        176
+      ],
+      "id": "da8d5a2e-81f3-48a9-96af-82eda3bae2dc",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Leads data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leads data": {
+      "main": [
+        [
+          {
+            "node": "Clean and validate leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean and validate leads": {
+      "main": [
+        [
+          {
+            "node": "Check email - If node",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Lead Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check email - If node": {
+      "main": [
+        [
+          {
+            "node": "Remove_Duplicate_Emails",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Removed leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove_Duplicate_Emails": {
+      "main": [
+        [
+          {
+            "node": "Cleaned leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Summary": {
+      "main": [
+        [
+          {
+            "node": "Summary emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "8eb5db0b-f889-4077-846b-6223c64d906c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "07b81abfbcbebd020dbdeab33bde34c401d6ec4c0184050a69000ac2a9808167"
+  },
+  "nodeGroups": [],
+  "id": "OpF3eT2mjI3iRYS4",
+  "tags": []
+}
