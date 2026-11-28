@@ -1,5 +1,5 @@
 {
-  "name": "12_Code_Node_Basics",
+  "name": "13_Lead_Cleaner_PUBLIC",
   "nodes": [
     {
       "parameters": {},
@@ -16,17 +16,15 @@
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "1RschqguRZ4inIBGRcUACvgljEzO2ueIOc5oX6mAMN6o",
+          "value": "REPLACE_WITH_YOUR_SPREADSHEET_ID",
           "mode": "list",
-          "cachedResultName": "Leads_details",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RschqguRZ4inIBGRcUACvgljEzO2ueIOc5oX6mAMN6o/edit?usp=drivesdk"
+          "cachedResultName": "Leads_details"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
-          "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RschqguRZ4inIBGRcUACvgljEzO2ueIOc5oX6mAMN6o/edit#gid=0"
+          "cachedResultName": "Sheet1"
         },
         "options": {}
       },
@@ -37,13 +35,7 @@
         0
       ],
       "id": "ece4406d-8e23-4fc5-b78b-cc2f97733ae7",
-      "name": "Leads data",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "gGchpznkMACOqSwq",
-          "name": "Google Sheets account 5"
-        }
-      }
+      "name": "Leads data"
     },
     {
       "parameters": {
@@ -112,17 +104,15 @@
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "1cL75nQCqBvaeHDrhr4J72ymPKndqVgFRHVNBECWYWHw",
+          "value": "REPLACE_WITH_YOUR_SPREADSHEET_ID",
           "mode": "list",
-          "cachedResultName": "leads_cleaned ",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cL75nQCqBvaeHDrhr4J72ymPKndqVgFRHVNBECWYWHw/edit?usp=drivesdk"
+          "cachedResultName": "leads_cleaned "
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
-          "cachedResultName": "leads cleaner",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cL75nQCqBvaeHDrhr4J72ymPKndqVgFRHVNBECWYWHw/edit#gid=0"
+          "cachedResultName": "leads cleaner"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -173,30 +163,22 @@
         -96
       ],
       "id": "83bf378d-374a-484b-bc10-43974ef98cc1",
-      "name": "Cleaned leads",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "gGchpznkMACOqSwq",
-          "name": "Google Sheets account 5"
-        }
-      }
+      "name": "Cleaned leads"
     },
     {
       "parameters": {
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "1froSc-LXGPCcCzCmqj9_G1KnnaW5bkKWc_2n4yWWVTE",
+          "value": "REPLACE_WITH_YOUR_SPREADSHEET_ID",
           "mode": "list",
-          "cachedResultName": "leads_cleaned_rejected",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1froSc-LXGPCcCzCmqj9_G1KnnaW5bkKWc_2n4yWWVTE/edit?usp=drivesdk"
+          "cachedResultName": "leads_cleaned_rejected"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
-          "cachedResultName": "Rejected_leads",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1froSc-LXGPCcCzCmqj9_G1KnnaW5bkKWc_2n4yWWVTE/edit#gid=0"
+          "cachedResultName": "Rejected_leads"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -261,17 +243,11 @@
         96
       ],
       "id": "f4c7252f-9098-45eb-8d04-55a8e6e0a6b6",
-      "name": "Removed leads",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "gGchpznkMACOqSwq",
-          "name": "Google Sheets account 5"
-        }
-      }
+      "name": "Removed leads"
     },
     {
       "parameters": {
-        "sendTo": "adoroxe18@gmail.com",
+        "sendTo": "YOUR_EMAIL_ADDRESS",
         "subject": "Lead Cleaning Report - Completed",
         "emailType": "text",
         "message": "={{ $json.summary }}",
@@ -284,14 +260,7 @@
         224
       ],
       "id": "33e54056-9f3a-4d53-adcb-b1f993568b7a",
-      "name": "Summary emails",
-      "webhookId": "4235a311-60a9-4b36-80d4-d83fd4c082db",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "gJTwUeQY6EyS0v7A",
-          "name": "Gmail account 2"
-        }
-      }
+      "name": "Summary emails"
     },
     {
       "parameters": {
@@ -428,12 +397,9 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "8eb5db0b-f889-4077-846b-6223c64d906c",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "07b81abfbcbebd020dbdeab33bde34c401d6ec4c0184050a69000ac2a9808167"
+    "templateCredsSetupCompleted": true
   },
   "nodeGroups": [],
-  "id": "OpF3eT2mjI3iRYS4",
   "tags": []
 }
